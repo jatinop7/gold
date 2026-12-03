@@ -1,0 +1,13 @@
+<article class="product-card">
+  <div class="product-media">
+    <a class="product-image photo-{{ product.photo }}" href="{{ url_for('product_detail', slug=product.slug) }}" aria-label="View {{ product.name }}"></a>
+    <span class="product-badge">{{ product.badge }}</span>
+    <button class="wish-button{% if product.slug in saved_slugs %} is-saved{% endif %}" type="button" aria-label="Save {{ product.name }}" data-wishlist="{{ product.slug }}">{{ '♥' if product.slug in saved_slugs else '♡' }}</button>
+    <a class="quick-view" href="{{ url_for('product_detail', slug=product.slug) }}">Meet your new favourite <span>↗</span></a>
+  </div>
+  <div class="product-info">
+    <div class="product-name-price"><a href="{{ url_for('product_detail', slug=product.slug) }}" class="product-name">{{ product.name }}</a><span class="product-price">₹{{ '{:,}'.format(product.price) }}</span></div>
+    <div class="product-meta"><span>{{ product.weight }} <span class="dot">·</span> 22K yellow gold</span><span class="stars">★★★★★</span></div>
+  </div>
+  <button type="button" class="add-bag-button" data-add-to-cart="{{ product.slug }}">Add to bag <span>+</span></button>
+</article>

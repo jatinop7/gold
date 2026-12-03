@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero page-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> GOLD FOR YOUR EVERY DAY <span></span></div>
+    <h1>Made of gold.<br><em>Made for you.</em></h1>
+    <p>The pieces you reach for on ordinary mornings, and remember on the extraordinary ones.</p>
+    <a class="button button-dark" href="{{ url_for('shop') }}">Meet the collection <span>↗</span></a>
+    <div class="hero-caption"><span class="caption-star">✳</span>Thoughtfully made, close to your heart</div>
+  </div>
+  <div class="hero-image-wrap"><img src="{{ url_for('static', filename='images/campaign.png') }}" alt="A woman wearing delicate gold jewellery in warm afternoon light"><span class="image-note"><b>THE EVERYDAY EDIT</b><small>Little things. Golden feelings.</small></span></div>
+  <div class="hero-side-note">YOUR STORY, IN GOLD <span>—</span> 01 / 03</div>
+</section>
+
+<section class="category-section page-wrap">
+  <div class="section-heading category-heading"><div><span class="eyebrow small-eyebrow">A LITTLE SOMETHING FOR EVERY YOU</span><h2>Find your kind of gold</h2></div><a class="text-link" href="{{ url_for('shop') }}">See all jewellery <span>↗</span></a></div>
+  <div class="category-grid">
+    <a class="category-tile category-earrings" href="{{ url_for('shop', category='Earrings') }}"><span class="category-illustration">◉</span><span class="category-title">Earrings</span><span class="category-caption">A little closer to your smile</span><span class="category-arrow">↗</span></a>
+    <a class="category-tile category-necklaces" href="{{ url_for('shop', category='Necklaces') }}"><span class="category-illustration">♧</span><span class="category-title">Necklaces</span><span class="category-caption">Wear your story close</span><span class="category-arrow">↗</span></a>
+    <a class="category-tile category-bracelets" href="{{ url_for('shop', category='Bracelets') }}"><span class="category-illustration">◌</span><span class="category-title">Bracelets</span><span class="category-caption">A golden line, just for you</span><span class="category-arrow">↗</span></a>
+    <a class="category-tile category-rings" href="{{ url_for('shop', category='Rings') }}"><span class="category-illustration">♡</span><span class="category-title">Rings</span><span class="category-caption">A promise to yourself</span><span class="category-arrow">↗</span></a>
+  </div>
+</section>
+
+<section class="bestsellers-section">
+  <div class="page-wrap">
+    <div class="section-heading"><div><span class="eyebrow small-eyebrow">LOVE AT FIRST TRY-ON</span><h2>Little pieces, big feelings</h2><p class="section-subtitle">A few favourites already finding their forever homes.</p></div><a class="text-link" href="{{ url_for('shop') }}">Shop the collection <span>↗</span></a></div>
+    <div class="product-grid">{% for product in products %}{% include "_product_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+
+<section class="rate-strip page-wrap"><div class="rate-medallion">✳</div><div class="rate-copy"><span class="eyebrow small-eyebrow">OUR LITTLE TRANSPARENCY NOTE</span><h3>Gold, with nothing to hide.</h3><p>Clear pricing, thoughtful details, and a little more joy in every box.</p></div><div class="rate-chip"><span>DEMO COLLECTION RATE</span><strong>₹6,850 <small>/ gram</small></strong><em>Illustrative sample value <b>·</b> not a live market quote</em></div><a class="rate-arrow" href="{{ url_for('shop') }}" aria-label="Explore the collection">↗</a></section>
+
+<section class="story-section page-wrap"><div class="story-image"><img src="{{ url_for('static', filename='images/campaign.png') }}" alt="A close look at gold earrings and a delicate chain"><span class="story-stamp">LITTLE<br>THINGS<br>GOLDEN<br>FEELINGS</span></div><div class="story-copy"><span class="eyebrow small-eyebrow">NOT SAVED FOR BEST. MADE FOR REAL LIFE.</span><h2>Your gold.<br><em>Your own way.</em></h2><p>We think gold feels most like you when you don't have to save it for someday. Start with a little pendant, add your everyday hoops, and make a moment entirely your own.</p><a class="button button-outline" href="{{ url_for('shop') }}">Find your everyday gold <span>↗</span></a><div class="signature">With love, <i>the Aurum girls</i> <span>✳</span></div></div></section>
+
+<section class="promise-band"><div class="page-wrap promise-grid"><div><span>✳</span><div><b>Hallmarked, always</b><small>Gold purity you can feel good about</small></div></div><div><span>♡</span><div><b>A gift, beautifully wrapped</b><small>A little something in every box</small></div></div><div><span>↺</span><div><b>Easy, thoughtful returns</b><small>More joy, with peace of mind</small></div></div></div></section>
+{% endblock %}

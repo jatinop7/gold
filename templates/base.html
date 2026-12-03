@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="description" content="Meet your new favourite fine gold jewellery, thoughtfully made by Aurum & Co.">
+  <title>{{ page_title }} · Aurum &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="announcement"><span class="announcement-star">✳</span> A little gold, a lot of meaning <span class="announcement-separator">·</span> Complimentary insured delivery across India <span class="announcement-star">✳</span></div>
+  <header class="site-header">
+    <div class="header-main page-wrap">
+      <button class="icon-button menu-toggle" aria-label="Open menu" aria-expanded="false" type="button"><span></span><span></span></button>
+      <a class="wordmark" href="{{ url_for('home') }}" aria-label="Aurum and Company home"><span class="wordmark-symbol">✳</span><span>AURUM <i>&amp;</i> CO.</span><small>FINE GOLD, CLOSE TO YOU</small></a>
+      <form class="search-form" action="{{ url_for('shop') }}" method="get" role="search">
+        <span aria-hidden="true" class="search-mark">⌕</span>
+        <input type="search" name="q" placeholder="Find a piece to love" value="{{ request.args.get('q', '') }}" aria-label="Search jewellery">
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+      <div class="header-actions">
+        <a class="header-link location-link" href="{{ url_for('shop') }}"><span class="action-icon">⌖</span><span class="action-copy">VISIT US<small>Find a studio</small></span></a>
+        <a class="header-link saved-link" href="{{ url_for('wishlist') }}" aria-label="Saved pieces"><span class="action-icon heart-outline">♡</span><span class="action-copy">SAVED<small>My wishlist</small></span></a>
+        <a class="header-link bag-link" href="{{ url_for('cart') }}"><span class="bag-icon-wrap"><span class="action-icon">♧</span><b id="bag-count" class="bag-count">{{ cart_count }}</b></span><span class="action-copy">YOUR BAG<small>My bag</small></span></a>
+      </div>
+    </div>
+    <nav class="category-nav" aria-label="Shop categories">
+      <div class="page-wrap nav-inner" id="nav-links">
+        <a href="{{ url_for('shop') }}">Shop all</a><a href="{{ url_for('shop', category='Earrings') }}">Earrings</a><a href="{{ url_for('shop', category='Necklaces') }}">Necklaces</a><a href="{{ url_for('shop', category='Bracelets') }}">Bracelets</a><a href="{{ url_for('shop', category='Rings') }}">Rings</a><a class="nav-highlight" href="{{ url_for('shop') }}?sort=featured">The little luxuries</a>
+        <span class="nav-note">A SAMPLE COLLECTION, MADE TO MAKE YOU SMILE</span>
+      </div>
+    </nav>
+  </header>
+
+  <main>{% block content %}{% endblock %}</main>
+
+  <footer class="site-footer">
+    <div class="page-wrap footer-main">
+      <div class="footer-brand"><a class="wordmark footer-wordmark" href="{{ url_for('home') }}"><span class="wordmark-symbol">✳</span><span>AURUM <i>&amp;</i> CO.</span><small>FINE GOLD, CLOSE TO YOU</small></a><p>For the big days, small days<br>and everything in between.</p></div>
+      <div><h3>Come find your gold</h3><a href="{{ url_for('shop') }}">Shop all jewellery</a><a href="{{ url_for('shop', category='Earrings') }}">Earrings</a><a href="{{ url_for('shop', category='Necklaces') }}">Necklaces</a><a href="{{ url_for('shop', category='Rings') }}">Rings</a></div>
+      <div><h3>Here for you</h3><a href="{{ url_for('cart') }}">Your bag</a><a href="{{ url_for('wishlist') }}">Your wishlist</a><a href="{{ url_for('shop') }}">Delivery &amp; care</a><a href="{{ url_for('shop') }}">Say hello</a></div>
+      <div class="newsletter"><h3>A little love in your inbox</h3><p>New pieces, styling notes and small lovely things.</p><form id="newsletter-form"><label class="sr-only" for="newsletter-email">Your email address</label><input id="newsletter-email" type="email" placeholder="Your email address" required><button aria-label="Subscribe" type="submit">→</button></form></div>
+    </div>
+    <div class="footer-bottom page-wrap"><span>© 2026 Aurum &amp; Co. <span class="demo-note">A demo storefront · Prices shown are sample values</span></span><span>Made with a little extra love <span class="footer-heart">♥</span></span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/store.js') }}" defer></script>
+  {% block page_scripts %}{% endblock %}
+</body>
+</html>

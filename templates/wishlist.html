@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="collection-intro wishlist-intro page-wrap"><span class="eyebrow small-eyebrow">SAVED WITH A LITTLE LOVE</span><h1>Your little list of loves</h1><p>Keep your favourites close. Come back whenever you're ready.</p></section>
+<section class="catalog-section page-wrap wishlist-section">{% if products %}<div class="product-grid">{% for product in products %}{% include "_product_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><span>♡</span><h2>Your list is lovely and empty</h2><p>Tap the little heart on a piece to save it for a brighter day.</p><a href="{{ url_for('shop') }}" class="button button-dark">Find a piece to love <span>↗</span></a></div>{% endif %}</section>
+{% endblock %}
