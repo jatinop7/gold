@@ -9,7 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  <script>
+    try {
+      if (localStorage.getItem('aurum-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css', v='dark-mode-1') }}">
 </head>
 <body>
   <div class="announcement"><span class="announcement-star">✳</span> A little gold, a lot of meaning <span class="announcement-separator">·</span> Complimentary insured delivery across India <span class="announcement-star">✳</span></div>
@@ -23,6 +28,7 @@
         <button type="submit" aria-label="Search">Search</button>
       </form>
       <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Switch to dark mode" aria-pressed="false"><span class="theme-toggle-icon" data-theme-icon aria-hidden="true">☾</span><span class="theme-toggle-label" data-theme-label>Dark</span></button>
         <a class="header-link location-link" href="{{ url_for('shop') }}"><span class="action-icon">⌖</span><span class="action-copy">VISIT US<small>Find a studio</small></span></a>
         <a class="header-link saved-link" href="{{ url_for('wishlist') }}" aria-label="Saved pieces"><span class="action-icon heart-outline">♡</span><span class="action-copy">SAVED<small>My wishlist</small></span></a>
         <a class="header-link bag-link" href="{{ url_for('cart') }}"><span class="bag-icon-wrap"><span class="action-icon">♧</span><b id="bag-count" class="bag-count">{{ cart_count }}</b></span><span class="action-copy">YOUR BAG<small>My bag</small></span></a>
@@ -48,7 +54,7 @@
     <div class="footer-bottom page-wrap"><span>© 2026 Aurum &amp; Co. <span class="demo-note">A demo storefront · Prices shown are sample values</span></span><span>Made with a little extra love <span class="footer-heart">♥</span></span></div>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="{{ url_for('static', filename='js/store.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/store.js', v='dark-mode-1') }}" defer></script>
   {% block page_scripts %}{% endblock %}
 </body>
 </html>

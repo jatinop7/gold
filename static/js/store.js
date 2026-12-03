@@ -1,4 +1,30 @@
 (() => {
+  const themeToggle = document.querySelector('[data-theme-toggle]');
+  const themeIcon = document.querySelector('[data-theme-icon]');
+  const themeLabel = document.querySelector('[data-theme-label]');
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+
+  function syncThemeControl() {
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    const nextTheme = isDark ? 'light' : 'dark';
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', String(isDark));
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+      themeToggle.title = `Switch to ${nextTheme} mode`;
+    }
+    if (themeIcon) themeIcon.textContent = isDark ? '☀' : '☾';
+    if (themeLabel) themeLabel.textContent = isDark ? 'Light' : 'Dark';
+    themeColor?.setAttribute('content', isDark ? '#191d19' : '#faf6f0');
+  }
+
+  syncThemeControl();
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = nextTheme;
+    try { localStorage.setItem('aurum-theme', nextTheme); } catch (_) {}
+    syncThemeControl();
+  });
+
   const toast = document.getElementById('toast');
   let toastTimer;
 

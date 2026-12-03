@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --ink: #292b25;
   --muted: #7a786e;
   --forest: #37463a;
@@ -33,6 +34,11 @@ button { color: inherit; }
 .search-form input::placeholder { color: #99948b; }
 .search-form button { border: 0; background: none; color: var(--forest); cursor: pointer; font-size: 10px; font-weight: 700; letter-spacing: .06em; }
 .header-actions { display: flex; align-items: center; gap: 20px; }
+.theme-toggle { min-height: 36px; display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); border-radius: 20px; padding: 0 11px; background: transparent; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease; }
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--gold); background: var(--paper); }
+.theme-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.theme-toggle-icon { color: var(--gold); font-size: 16px; line-height: 1; }
+.theme-toggle-label { font-size: 8px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .header-link { min-width: 62px; display: flex; align-items: center; gap: 7px; color: var(--ink); }
 .action-icon { position: relative; color: #4c5548; font-size: 23px; font-weight: 400; line-height: 1; }
 .heart-outline { font-family: Georgia, serif; font-size: 27px; }
@@ -313,6 +319,9 @@ button { color: inherit; }
   .search-form { grid-row: 2; grid-column: 1 / 4; justify-self: stretch; width: 100%; height: 36px; margin-bottom: 10px; }
   .header-main { padding-block: 9px; }
   .header-actions { gap: 8px; }
+  .theme-toggle { width: 31px; min-height: 31px; justify-content: center; gap: 0; padding: 0; }
+  .theme-toggle-label { display: none; }
+  .theme-toggle-icon { font-size: 17px; }
   .header-link { min-width: 30px; justify-content: center; }
   .action-copy { display: none; }
   .saved-link .action-icon { font-size: 24px; }
@@ -606,3 +615,115 @@ body.tryon-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .detail-visual .detail-photo, .detail-visual .three-model-panel, .detail-visual .turntable-panel, .turntable-sheet, .tryon-dialog { animation: none; transition-duration: .01ms; }
 }
+
+/* Warm charcoal palette for the user-selected dark theme */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f3eee5;
+  --muted: #b6b0a4;
+  --forest: #405343;
+  --gold: #d6b875;
+  --paper: #242925;
+  --rose: #342d2a;
+  --line: #454a43;
+}
+html[data-theme="dark"] body { background: #191d19; color: var(--ink); }
+html[data-theme="dark"] .announcement { background: #29372d; }
+html[data-theme="dark"] .site-header { background: #1d211d; }
+html[data-theme="dark"] .category-nav { border-color: #363c35; }
+html[data-theme="dark"] .wordmark small,
+html[data-theme="dark"] .action-copy small { color: #aaa596; }
+html[data-theme="dark"] .action-icon,
+html[data-theme="dark"] .nav-inner a { color: #e0d9cc; }
+html[data-theme="dark"] .nav-inner a.nav-highlight,
+html[data-theme="dark"] .nav-inner a:hover { color: var(--gold); }
+html[data-theme="dark"] .nav-inner a { border-color: #363c35; }
+html[data-theme="dark"] .nav-note { color: #aaa596; }
+html[data-theme="dark"] .search-form { border-color: var(--line); color: #c4bdae; }
+html[data-theme="dark"] .search-form button { color: #e3d1a7; }
+html[data-theme="dark"] .menu-toggle span { background: #e0d9cc; }
+html[data-theme="dark"] .hero { background: #242925; }
+html[data-theme="dark"] .hero-copy > p,
+html[data-theme="dark"] .hero-caption,
+html[data-theme="dark"] .section-subtitle,
+html[data-theme="dark"] .product-meta,
+html[data-theme="dark"] .rate-chip em,
+html[data-theme="dark"] .story-copy > p,
+html[data-theme="dark"] .collection-intro p,
+html[data-theme="dark"] .catalog-toolbar,
+html[data-theme="dark"] .catalog-note,
+html[data-theme="dark"] .product-breadcrumb,
+html[data-theme="dark"] .detail-rating,
+html[data-theme="dark"] .detail-note,
+html[data-theme="dark"] .detail-price small,
+html[data-theme="dark"] .detail-specs span,
+html[data-theme="dark"] .delivery-check small,
+html[data-theme="dark"] .demo-disclaimer,
+html[data-theme="dark"] .page-heading-center p,
+html[data-theme="dark"] .bag-item-info > span,
+html[data-theme="dark"] .bag-note,
+html[data-theme="dark"] .summary-total small,
+html[data-theme="dark"] .continue-shopping,
+html[data-theme="dark"] .tryon-intro,
+html[data-theme="dark"] .tryon-empty,
+html[data-theme="dark"] .tryon-empty p,
+html[data-theme="dark"] .tryon-local-note,
+html[data-theme="dark"] .tryon-status,
+html[data-theme="dark"] .tryon-adjustments label { color: var(--muted); }
+html[data-theme="dark"] .hero h1 em,
+html[data-theme="dark"] .section-heading h2,
+html[data-theme="dark"] .category-heading h2,
+html[data-theme="dark"] .story-copy h2 em { color: #e2c781; }
+html[data-theme="dark"] .image-note,
+html[data-theme="dark"] .product-badge,
+html[data-theme="dark"] .wish-button,
+html[data-theme="dark"] .quick-view,
+html[data-theme="dark"] .story-stamp { background: rgba(32, 36, 32, .93); color: #eee7d9; }
+html[data-theme="dark"] .image-note small,
+html[data-theme="dark"] .category-caption { color: #b8b1a4; }
+html[data-theme="dark"] .category-tile { background: #262b27; }
+html[data-theme="dark"] .category-earrings { background: #322a27; }
+html[data-theme="dark"] .category-necklaces { background: #302e27; }
+html[data-theme="dark"] .category-bracelets { background: #272f29; }
+html[data-theme="dark"] .category-rings { background: #30292b; }
+html[data-theme="dark"] .text-link { border-color: #9d8757; color: #e6ddca; }
+html[data-theme="dark"] .bestsellers-section,
+html[data-theme="dark"] .collection-intro { background: #222722; }
+html[data-theme="dark"] .product-media { background-color: #282c28; }
+html[data-theme="dark"] .add-bag-button { border-color: #55594f; color: #e7e1d6; }
+html[data-theme="dark"] .rate-strip { border-color: #3e433b; }
+html[data-theme="dark"] .rate-chip { border-color: var(--line); }
+html[data-theme="dark"] .rate-copy p,
+html[data-theme="dark"] .promise-grid small { color: #b6b0a4; }
+html[data-theme="dark"] .story-stamp { border-color: rgba(214, 184, 117, .6); color: #e4cd99; }
+html[data-theme="dark"] .promise-band { background: #252b26; }
+html[data-theme="dark"] .filter-chip { border-color: #494d45; color: #ddd6c9; }
+html[data-theme="dark"] .filter-chip.is-active,
+html[data-theme="dark"] .filter-chip:hover { border-color: var(--forest); background: var(--forest); color: #fff; }
+html[data-theme="dark"] .sort-form select { color: #eee8dc; }
+html[data-theme="dark"] .detail-visual { background: #272c28; }
+html[data-theme="dark"] .viewer-switch { border-color: #4d5149; background: rgba(33, 37, 33, .91); }
+html[data-theme="dark"] .viewer-tab { color: #d1cabd; }
+html[data-theme="dark"] .avatar-label,
+html[data-theme="dark"] .sku-video-label,
+html[data-theme="dark"] .detail-sample,
+html[data-theme="dark"] .model-status { border-color: rgba(75, 78, 68, .9); background: rgba(31, 35, 31, .9); color: #e0ce9f; }
+html[data-theme="dark"] .model-loading { background: rgba(30, 34, 30, .91); color: #d5c28f; }
+html[data-theme="dark"] .model-controls button { border-color: #5b5d52; background: rgba(34, 38, 34, .9); color: #eee7d8; }
+html[data-theme="dark"] .detail-copy .detail-rating,
+html[data-theme="dark"] .detail-copy .detail-note { color: var(--muted); }
+html[data-theme="dark"] .tryon-launch { border-color: #695a3c; background: #2b2d27; color: #e0c88f; }
+html[data-theme="dark"] .tryon-launch span { color: #c1b8a6; }
+html[data-theme="dark"] .bag-product-photo { background-color: #302b28; }
+html[data-theme="dark"] .bag-summary { border-color: var(--line); background: #232824; }
+html[data-theme="dark"] .bag-summary > div { color: #c4beaf; }
+html[data-theme="dark"] .bag-summary > div b,
+html[data-theme="dark"] .bag-summary .summary-total { color: #eee8dc; }
+html[data-theme="dark"] .quantity-control { border-color: var(--line); }
+html[data-theme="dark"] .tryon-dialog { background: #202420; color: var(--ink); }
+html[data-theme="dark"] .tryon-close { border-color: var(--line); background: #292e29; color: #e8e1d4; }
+html[data-theme="dark"] .tryon-stage { background: radial-gradient(ellipse at 50% 30%, #51413a, #272a27 75%); }
+html[data-theme="dark"] .tryon-empty b { color: #f0e9dc; }
+html[data-theme="dark"] .tryon-upload { color: #e2dccf; }
+html[data-theme="dark"] .tryon-adjustments { border-color: var(--line); }
+html[data-theme="dark"] .tryon-reset { border-color: #81775e; color: #d1c39e; }
